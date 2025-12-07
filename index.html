@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buscador GRED | UEB Gestión de Riesgos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* --- VARIABLES Y RESET --- */
+        :root {
+            --primary: #003366; /* Azul Institucional Oscuro */
+            --accent: #b91d47;  /* Rojo Riesgos/Emergencia */
+            --light: #f4f6f9;
+            --text: #333;
+            --white: #ffffff;
+            --shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Roboto', sans-serif; }
+        body { background-color: var(--light); color: var(--text); overflow-x: hidden; }
+
+        /* --- PRELOADER --- */
+        #preloader {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--white); z-index: 9999;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            transition: opacity 0.5s ease;
+        }
+        .spinner {
+            width: 50px; height: 50px;
+            border: 5px solid #e0e0e0;
+            border-top: 5px solid var(--accent);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        .loading-text { margin-top: 15px; color: var(--primary); font-weight: 500; letter-spacing: 1px; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* --- HEADER & HERO --- */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, #004080 100%);
+            color: var(--white);
+            padding: 2rem 1rem 4rem 1rem;
+            text-align: center;
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+        .uni-logo { font-size: 1.5rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px; }
+        .unit-name { font-size: 0.9rem; opacity: 0.9; font-weight: 300; }
+        
+        .hero-title { margin-top: 2rem; font-size: 2.2rem; font-weight: 700; }
+        .hero-subtitle { font-size: 1rem; opacity: 0.8; margin-bottom: 2rem; }
+
+        /* --- BUSCADOR --- */
+        .search-container {
+            max-width: 800px;
+            margin: -30px auto 2rem auto; /* Sube sobre el header */
+            padding: 0 20px;
+            position: relative;
+            z-index: 10;
+        }
+        .search-box {
+            background: var(--white);
+            padding: 10px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease;
+        }
+        .search-box:focus-within { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(0,0,0,0.2); }
+        
+        .search-icon { padding: 0 20px; color: var(--primary); font-size: 1.2rem; }
+        
+        input#searchInput {
+            border: none; outline: none; flex: 1; padding: 15px;
+            font-size: 1.1rem; border-radius: 50px; color: var(--text);
+        }
+        
+        .search-btn {
+            background: var(--accent); color: var(--white); border: none;
+            padding: 12px 30px; border-radius: 30px; cursor: pointer;
+            font-weight: 600; transition: background 0.3s;
+        }
+        .search-btn:hover { background: #961538; }
+
+        /* --- TABLA DE RESULTADOS --- */
+        .results-container { max-width: 1000px; margin: 2rem auto; padding: 0 20px; }
+        
+        .table-wrapper {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        table { width: 100%; border-collapse: collapse; min-width: 600px; }
+        
+        thead { background: var(--primary); color: var(--white); }
+        th { padding: 18px; text-align: left; font-weight: 500; font-size: 0.95rem; text-transform: uppercase; }
+        
+        tbody tr { border-bottom: 1px solid #eee; transition: background 0.2s; }
+        tbody tr:last-child { border-bottom: none; }
+        tbody tr:hover { background-color: #f9f9f9; }
+        
+        td { padding: 15px 18px; color: #555; font-size: 0.95rem; }
+        
+        .badge-onu {
+            background: #e3f2fd; color: #1565c0;
+            padding: 5px 10px; border-radius: 20px; font-weight: 600; font-size: 0.85rem;
+        }
+        .badge-guia {
+            background: #ffebee; color: #c62828;
+            padding: 5px 12px; border-radius: 5px; font-weight: 700;
+        }
+
+        /* --- ESTADO VACÍO --- */
+        .no-results {
+            text-align: center; padding: 3rem; display: none;
+        }
+        .no-results i { font-size: 3rem; color: #ccc; margin-bottom: 1rem; }
+        .no-results p { color: #888; }
+
+        /* --- RESPONSIVE TABLE --- */
+        @media (max-width: 768px) {
+            .table-wrapper { overflow-x: auto; }
+            .hero-title { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="preloader">
+        <div class="spinner"></div>
+        <div class="loading-text">Cargando GRED...</div>
+    </div>
+
+    <header>
+        <div class="uni-logo">Universidad Estatal de Bolívar</div>
+        <div class="unit-name">Dirección de Gestión de Riesgos y Desastres</div>
+        <h1 class="hero-title">Buscador GRED</h1>
+        <p class="hero-subtitle">Consulta rápida de Guías de Respuesta a Emergencias</p>
+    </header>
+
+    <main>
+        <div class="search-container">
+            <div class="search-box">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="searchInput" placeholder="Buscar por Guía, Código ONU o Material...">
+            </div>
+        </div>
+
+        <div class="results-container">
+            <div class="table-wrapper">
+                <table id="dataTable">
+                    <thead>
+                        <tr>
+                            <th>Código ONU</th>
+                            <th>Guía GRE</th>
+                            <th>Nombre del Material</th>
+                            <th>Riesgo Principal</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        </tbody>
+                </table>
+                
+                <div id="noResults" class="no-results">
+                    <i class="fas fa-folder-open"></i>
+                    <p>No se encontraron materiales con ese criterio.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // --- A. DATOS DE EJEMPLO (Simulación de Base de Datos GRED) ---
+        const materiales = [
+            { onu: "1001", guia: "113", nombre: "Acetileno, disuelto", riesgo: "Gases inflamables" },
+            { onu: "1005", guia: "116", nombre: "Amoníaco, anhidro", riesgo: "Gases tóxicos" },
+            { onu: "1017", guia: "124", nombre: "Cloro", riesgo: "Gases tóxicos y corrosivos" },
+            { onu: "1090", guia: "127", nombre: "Acetona", riesgo: "Líquidos inflamables" },
+            { onu: "1202", guia: "128", nombre: "Combustible para motores diésel", riesgo: "Líquidos inflamables" },
+            { onu: "1203", guia: "128", nombre: "Gasolina", riesgo: "Líquidos inflamables" },
+            { onu: "1230", guia: "131", nombre: "Metanol", riesgo: "Líquidos inflamables y tóxicos" },
+            { onu: "1789", guia: "157", nombre: "Ácido clorhídrico", riesgo: "Sustancias corrosivas" },
+            { onu: "1824", guia: "154", nombre: "Hidróxido de sodio, solución", riesgo: "Sustancias corrosivas" },
+            { onu: "1075", guia: "115", nombre: "Gas Licuado de Petróleo (GLP)", riesgo: "Gases inflamables" },
+            { onu: "1993", guia: "128", nombre: "Líquido inflamable, N.E.P.", riesgo: "Líquidos inflamables" }
+        ];
+
+        // --- B. PRELOADER ---
+        window.onload = function() {
+            const preloader = document.getElementById('preloader');
+            // Simular un pequeño retraso para ver el efecto profesional
+            setTimeout(() => {
+                preloader.style.opacity = '0';
+                setTimeout(() => {
+                    preloader.style.display = 'none';
+                }, 500);
+            }, 1000);
+            renderTable(materiales); // Cargar todos los datos al inicio
+        };
+
+        // --- C. MOTOR DE BÚSQUEDA ---
+        const searchInput = document.getElementById('searchInput');
+        const tableBody = document.getElementById('tableBody');
+        const noResults = document.getElementById('noResults');
+        const tableHeader = document.querySelector('thead');
+
+        searchInput.addEventListener('keyup', (e) => {
+            const term = e.target.value.toLowerCase();
+            
+            // Filtrar datos
+            const filtrados = materiales.filter(item => 
+                item.onu.includes(term) || 
+                item.guia.includes(term) || 
+                item.nombre.toLowerCase().includes(term)
+            );
+
+            renderTable(filtrados);
+        });
+
+        // --- D. RENDERIZADO DE TABLA ---
+        function renderTable(data) {
+            tableBody.innerHTML = ''; // Limpiar tabla actual
+
+            if (data.length === 0) {
+                tableHeader.style.display = 'none';
+                noResults.style.display = 'block';
+            } else {
+                tableHeader.style.display = 'table-header-group';
+                noResults.style.display = 'none';
+                
+                data.forEach(item => {
+                    const row = `
+                        <tr>
+                            <td><span class="badge-onu">UN ${item.onu}</span></td>
+                            <td><span class="badge-guia">Guía ${item.guia}</span></td>
+                            <td><strong>${item.nombre}</strong></td>
+                            <td>${item.riesgo}</td>
+                        </tr>
+                    `;
+                    tableBody.innerHTML += row;
+                });
+            }
+        }
+    </script>
+</body>
+</html>
