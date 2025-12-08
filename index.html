@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistema GRED | UEB Gestión de Riesgos</title>
+    <title>Sistema GRED | UEB Unidad de Gestión de Riesgos</title>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
@@ -26,7 +26,7 @@
             color: #333; 
             display: flex; 
             flex-direction: column; 
-            min-height: 100vh; /* Para que el footer siempre baje */
+            min-height: 100vh;
         }
 
         h1, h2, h3 { font-family: 'Montserrat', sans-serif; }
@@ -42,7 +42,6 @@
         
         .loader-content { text-align: center; position: relative; }
         
-        /* Logo animado en el preloader */
         .loader-logo-icon {
             font-size: 4rem; color: var(--ueb-red);
             margin-bottom: 20px;
@@ -52,7 +51,10 @@
         .loader-text {
             font-family: 'Montserrat', sans-serif;
             font-weight: 700; font-size: 1.2rem; color: var(--ueb-dark);
-            margin-bottom: 10px; letter-spacing: 2px; text-transform: uppercase;
+            margin-bottom: 5px; letter-spacing: 1px; text-transform: uppercase;
+        }
+        .loader-subtext {
+            font-size: 0.9rem; color: #666; margin-bottom: 20px; letter-spacing: 2px; text-transform: uppercase;
         }
 
         .loader-bar-bg {
@@ -71,132 +73,149 @@
         header {
             background: var(--white);
             padding: 1rem 5%;
-            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
             display: flex;
             justify-content: space-between;
             align-items: center;
-            height: 100px;
+            height: 110px;
             position: relative;
             z-index: 100;
         }
 
-        .logo-area { display: flex; align-items: center; gap: 15px; }
+        .logo-area { display: flex; align-items: center; gap: 15px; width: 150px; justify-content: center;}
         
-        /* Estilos para las imágenes de los logos (placeholder) */
+        /* Placeholder de Logos */
         .logo-img { 
-            height: 70px; width: auto; 
-            /* Si no tienes las imágenes aún, esto simula el espacio */
-            background: #f0f0f0; border-radius: 5px; 
+            height: 80px; width: auto; 
+            /* Fondo gris temporal para simular logo */
+            background: #f9f9f9; border-radius: 5px; border: 1px dashed #ccc;
             display: flex; align-items: center; justify-content: center;
-            font-size: 0.7rem; color: #888; padding: 5px;
-            border: 1px dashed #ccc;
+            font-size: 0.7rem; color: #888; padding: 5px; text-align: center;
         }
         
         .header-titles { text-align: center; flex-grow: 1; margin: 0 20px; }
-        .header-titles h1 { font-size: 1.5rem; color: var(--ueb-red); line-height: 1.2; }
-        .header-titles h2 { font-size: 0.9rem; color: #555; font-weight: 500; margin-top: 5px; text-transform: uppercase; }
+        .header-titles h1 { 
+            font-size: 1.6rem; 
+            color: var(--ueb-dark); 
+            line-height: 1.2; 
+            letter-spacing: 0.5px;
+        }
+        .header-titles h2 { 
+            font-size: 1.1rem; 
+            color: var(--ueb-red); 
+            font-weight: 700; 
+            margin-top: 8px; 
+            text-transform: uppercase; 
+            letter-spacing: 2px; /* Espaciado elegante */
+            border-top: 1px solid #eee;
+            display: inline-block;
+            padding-top: 5px;
+        }
 
         @media (max-width: 768px) {
-            header { flex-direction: column; height: auto; padding: 20px; gap: 15px; }
-            .header-titles h1 { font-size: 1.2rem; }
+            header { flex-direction: column; height: auto; padding: 25px 15px; gap: 15px; }
+            .header-titles h1 { font-size: 1.3rem; }
+            .header-titles h2 { font-size: 0.9rem; }
+            .logo-area { width: 100%; justify-content: center; }
         }
 
         /* --- 4. CONTENIDO PRINCIPAL --- */
         main { flex: 1; padding: 2rem 5%; max-width: 1400px; margin: 0 auto; width: 100%; }
 
         .search-hero {
-            text-align: center; margin-bottom: 3rem; margin-top: 2rem;
+            text-align: center; margin-bottom: 3rem; margin-top: 1rem;
         }
-        .search-hero h3 { font-size: 2rem; margin-bottom: 1rem; color: var(--ueb-dark); }
+        .search-hero h3 { font-size: 2.2rem; margin-bottom: 0.5rem; color: var(--ueb-dark); }
         .search-hero p { color: #666; font-size: 1.1rem; }
 
         /* Buscador Estilizado */
         .search-wrapper {
-            position: relative; max-width: 700px; margin: 0 auto;
+            position: relative; max-width: 750px; margin: 0 auto;
         }
         .search-input {
-            width: 100%; padding: 20px 60px 20px 30px;
-            font-size: 1.1rem; border: none; border-radius: 50px;
+            width: 100%; padding: 22px 60px 22px 35px;
+            font-size: 1.15rem; border: none; border-radius: 50px;
             background: var(--white);
             box-shadow: var(--shadow-card);
             transition: all 0.3s ease;
         }
         .search-input:focus { outline: none; box-shadow: var(--shadow-hover); transform: translateY(-2px); }
         .search-btn-icon {
-            position: absolute; right: 25px; top: 50%; transform: translateY(-50%);
-            font-size: 1.5rem; color: var(--ueb-red); pointer-events: none;
+            position: absolute; right: 30px; top: 50%; transform: translateY(-50%);
+            font-size: 1.6rem; color: var(--ueb-red); pointer-events: none;
         }
 
         /* --- 5. TABLA DE RESULTADOS --- */
         .table-container {
             background: var(--white); border-radius: 15px;
             box-shadow: var(--shadow-card); overflow: hidden;
-            animation: fadeIn 1s ease;
+            animation: fadeIn 0.8s ease;
         }
 
         table { width: 100%; border-collapse: collapse; }
         
-        thead { background: linear-gradient(90deg, #2c3e50, #4ca1af); color: white; } /* Azul profesional */
-        th { padding: 20px; text-align: left; font-size: 0.9rem; letter-spacing: 0.5px; text-transform: uppercase; }
+        thead { background: #37474F; color: white; } /* Gris Oscuro profesional */
+        th { padding: 22px; text-align: left; font-size: 0.9rem; letter-spacing: 1px; text-transform: uppercase; font-weight: 600; }
         
-        td { padding: 20px; border-bottom: 1px solid #f0f0f0; vertical-align: middle; }
+        td { padding: 20px 22px; border-bottom: 1px solid #f0f0f0; vertical-align: middle; font-size: 0.95rem; }
         tr:hover { background-color: #fafafa; }
         
         /* Badges */
-        .badge { padding: 6px 12px; border-radius: 30px; font-weight: 700; font-size: 0.85rem; display: inline-block; }
-        .badge-onu { background: #E3F2FD; color: #1565C0; border: 1px solid #BBDEFB; }
-        .badge-guia { background: #FFEBEE; color: #C62828; border: 1px solid #FFCDD2; }
+        .badge { padding: 6px 14px; border-radius: 30px; font-weight: 700; font-size: 0.85rem; display: inline-block; }
+        .badge-onu { background: #E3F2FD; color: #0D47A1; border: 1px solid #BBDEFB; }
+        .badge-guia { background: #FFEBEE; color: #B71C1C; border: 1px solid #FFCDD2; }
 
         /* Botón de Acción PDF */
         .btn-pdf {
             background: var(--ueb-red); color: white; border: none;
-            padding: 10px 20px; border-radius: 8px; cursor: pointer;
+            padding: 10px 22px; border-radius: 50px; cursor: pointer;
             font-size: 0.9rem; font-weight: 500;
             display: flex; align-items: center; gap: 8px;
             transition: all 0.3s; text-decoration: none;
+            box-shadow: 0 4px 6px rgba(183, 28, 28, 0.2);
         }
-        .btn-pdf:hover { background: #8b0000; box-shadow: 0 4px 10px rgba(183,28,28,0.3); }
+        .btn-pdf:hover { background: #8b0000; box-shadow: 0 6px 12px rgba(183,28,28,0.4); transform: translateY(-1px); }
 
         /* --- 6. MODAL PARA PDF --- */
         .modal-overlay {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.7); backdrop-filter: blur(5px);
-            z-index: 5000; display: none; /* Oculto por defecto */
+            background: rgba(0,0,0,0.8); backdrop-filter: blur(4px);
+            z-index: 5000; display: none;
             justify-content: center; align-items: center;
         }
         .modal-content {
-            background: white; width: 90%; height: 90%; max-width: 1200px;
-            border-radius: 10px; overflow: hidden; position: relative;
+            background: white; width: 95%; height: 95%; max-width: 1300px;
+            border-radius: 8px; overflow: hidden; position: relative;
             display: flex; flex-direction: column;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
-            animation: slideUp 0.4s ease;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            animation: scaleUp 0.3s ease;
         }
         .modal-header {
-            padding: 15px 25px; background: #f5f5f5; border-bottom: 1px solid #ddd;
+            padding: 15px 25px; background: #fff; border-bottom: 1px solid #eee;
             display: flex; justify-content: space-between; align-items: center;
         }
-        .modal-title { font-weight: 700; color: #333; }
+        .modal-title { font-weight: 700; color: var(--ueb-red); font-size: 1.1rem; }
         .close-modal {
-            background: none; border: none; font-size: 1.5rem; color: #555; cursor: pointer;
+            background: none; border: none; font-size: 1.8rem; color: #777; cursor: pointer;
             transition: color 0.3s;
         }
         .close-modal:hover { color: var(--ueb-red); }
-        .pdf-frame { width: 100%; height: 100%; border: none; }
+        .pdf-frame { width: 100%; height: 100%; border: none; background: #f4f4f4; }
 
-        @keyframes slideUp { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        @keyframes scaleUp { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
         /* --- 7. FOOTER --- */
         footer {
-            background: var(--ueb-dark); color: #888;
-            text-align: center; padding: 2rem 1rem;
-            margin-top: auto; border-top: 4px solid var(--ueb-red);
+            background: var(--ueb-dark); color: #999;
+            text-align: center; padding: 2.5rem 1rem;
+            margin-top: auto; border-top: 5px solid var(--ueb-red);
         }
-        .footer-content { max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
-        .footer-uni { font-weight: 700; color: white; letter-spacing: 1px; }
-        .credits { font-size: 0.9rem; font-weight: 300; }
-        .editor-name { color: #aaa; font-style: italic; font-size: 0.85rem; margin-top: 5px; }
-        .editor-highlight { color: var(--ueb-red); font-weight: 500; }
+        .footer-content { max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
+        .footer-uni { font-weight: 700; color: white; letter-spacing: 1px; font-size: 1.1rem; }
+        .credits { font-size: 0.95rem; font-weight: 400; color: #ccc; text-transform: uppercase; letter-spacing: 1px; }
+        .editor-name { color: #888; font-size: 0.9rem; margin-top: 15px; border-top: 1px solid #333; padding-top: 15px; display: inline-block; width: fit-content; margin-left: auto; margin-right: auto;}
+        .editor-highlight { color: var(--ueb-red); font-weight: 600; }
 
     </style>
 </head>
@@ -204,9 +223,9 @@
 
     <div id="preloader">
         <div class="loader-content">
-            <div class="loader-logo-icon"><i class="fas fa-university"></i></div>
+            <div class="loader-logo-icon"><i class="fas fa-shield-alt"></i></div>
             <div class="loader-text">Universidad Estatal de Bolívar</div>
-            <p style="margin-bottom: 15px; color:#666; font-size: 0.9rem;">Cargando Sistema GRED...</p>
+            <div class="loader-subtext">Unidad de Gestión de Riesgos</div>
             <div class="loader-bar-bg"><div class="loader-bar-fill"></div></div>
         </div>
     </div>
@@ -218,22 +237,22 @@
 
         <div class="header-titles">
             <h1>UNIVERSIDAD ESTATAL DE BOLÍVAR</h1>
-            <h2>Dirección de Gestión de Seguridad, Salud Ocupacional,<br>Bienestar Social, Riesgos y Desastres (GSBR)</h2>
+            <h2>UNIDAD DE GESTIÓN DE RIESGOS</h2>
         </div>
 
         <div class="logo-area">
-            <div class="logo-img">LOGO GSBR</div>
+            <div class="logo-img">LOGO RIESGOS</div>
         </div>
     </header>
 
     <main>
         <div class="search-hero">
-            <h3>Guía de Respuesta a Emergencias</h3>
-            <p>Busca por número de guía, código ONU o nombre del material peligroso.</p>
+            <h3>Buscador GRED</h3>
+            <p>Guía de Respuesta en Caso de Emergencia</p>
         </div>
 
         <div class="search-wrapper">
-            <input type="text" id="searchInput" class="search-input" placeholder="Ej: Cloro, 1017, Guía 124...">
+            <input type="text" id="searchInput" class="search-input" placeholder="Buscar por Guía, Código ONU o Material (Ej: Cloro)...">
             <i class="fas fa-search search-btn-icon"></i>
         </div>
 
@@ -243,20 +262,20 @@
             <table id="dataTable">
                 <thead>
                     <tr>
-                        <th>Código ONU</th>
-                        <th>Guía GRE</th>
-                        <th>Nombre del Material</th>
-                        <th>Riesgo Principal</th>
-                        <th style="text-align: center;">Acciones</th>
+                        <th width="15%">Código ONU</th>
+                        <th width="15%">Guía GRE</th>
+                        <th width="40%">Nombre del Material</th>
+                        <th width="15%">Riesgo</th>
+                        <th width="15%" style="text-align: center;">Acción</th>
                     </tr>
                 </thead>
                 <tbody id="tableBody">
                     </tbody>
             </table>
             
-            <div id="noResults" style="text-align:center; padding: 40px; display:none; color: #888;">
-                <i class="far fa-folder-open" style="font-size: 3rem; margin-bottom:10px;"></i>
-                <p>No se encontraron resultados.</p>
+            <div id="noResults" style="text-align:center; padding: 50px; display:none; color: #999;">
+                <i class="far fa-file-excel" style="font-size: 3.5rem; margin-bottom:15px; opacity: 0.5;"></i>
+                <p style="font-size: 1.1rem;">No se encontraron resultados para su búsqueda.</p>
             </div>
         </div>
     </main>
@@ -264,7 +283,7 @@
     <div id="pdfModal" class="modal-overlay">
         <div class="modal-content">
             <div class="modal-header">
-                <span class="modal-title" id="modalTitle">Visualizando Guía</span>
+                <span class="modal-title" id="modalTitle">Visualizando Documento</span>
                 <button class="close-modal" onclick="closePdf()"><i class="fas fa-times"></i></button>
             </div>
             <iframe id="pdfFrame" class="pdf-frame" src=""></iframe>
@@ -274,34 +293,38 @@
     <footer>
         <div class="footer-content">
             <div class="footer-uni">UNIVERSIDAD ESTATAL DE BOLÍVAR</div>
-            <div class="credits">Dirección de Gestión de Riesgos y Desastres</div>
+            <div class="credits">Unidad de Gestión de Riesgos</div>
+            
             <div class="editor-name">
-                Desarrollo y Edición: <span class="editor-highlight">Dylan Velez Villasagua</span>
+                Editor y Desarrollador: <span class="editor-highlight">Dylan Velez Villasagua</span>
             </div>
-            <div style="font-size: 0.8rem; margin-top:10px;">&copy; 2024 UEB - Todos los derechos reservados.</div>
+            
+            <div style="font-size: 0.75rem; margin-top:20px; opacity: 0.6;">
+                &copy; 2024 - Sistema de Consulta de Emergencias
+            </div>
         </div>
     </footer>
 
     <script>
-        // --- A. BASE DE DATOS (Añade aquí los nombres reales de tus archivos PDF) ---
+        // --- A. BASE DE DATOS DE EJEMPLO ---
+        // ASEGÚRATE DE TENER ESTOS ARCHIVOS PDF EN LA CARPETA
         const materiales = [
-            { onu: "1017", guia: "124", nombre: "Cloro", riesgo: "Gases Tóxicos y Corrosivos", pdf: "guia_124.pdf" },
-            { onu: "1203", guia: "128", nombre: "Gasolina", riesgo: "Líquidos Inflamables", pdf: "guia_128.pdf" },
-            { onu: "1075", guia: "115", nombre: "Gas Licuado de Petróleo (GLP)", riesgo: "Gases Inflamables", pdf: "guia_115.pdf" },
-            { onu: "1005", guia: "117", nombre: "Amoníaco, Anhidro", riesgo: "Gases Tóxicos", pdf: "guia_117.pdf" },
-            { onu: "1993", guia: "128", nombre: "Diesel / Aceite Combustible", riesgo: "Líquidos Inflamables", pdf: "guia_128.pdf" },
-            { onu: "1789", guia: "157", nombre: "Ácido Clorhídrico", riesgo: "Sustancias Corrosivas", pdf: "guia_157.pdf" },
-            { onu: "1050", guia: "117", nombre: "Cloruro de Hidrógeno", riesgo: "Gases Tóxicos", pdf: "guia_117.pdf" },
+            { onu: "1017", guia: "124", nombre: "Cloro", riesgo: "Tóxico", pdf: "guia_124.pdf" },
+            { onu: "1203", guia: "128", nombre: "Gasolina", riesgo: "Inflamable", pdf: "guia_128.pdf" },
+            { onu: "1075", guia: "115", nombre: "Gas Licuado de Petróleo (GLP)", riesgo: "Inflamable", pdf: "guia_115.pdf" },
+            { onu: "1005", guia: "117", nombre: "Amoníaco, Anhidro", riesgo: "Tóxico", pdf: "guia_117.pdf" },
+            { onu: "1993", guia: "128", nombre: "Diesel / Aceite Combustible", riesgo: "Inflamable", pdf: "guia_128.pdf" },
+            { onu: "1789", guia: "157", nombre: "Ácido Clorhídrico", riesgo: "Corrosivo", pdf: "guia_157.pdf" },
+            { onu: "1050", guia: "117", nombre: "Cloruro de Hidrógeno", riesgo: "Tóxico", pdf: "guia_117.pdf" },
         ];
 
-        // --- B. PRELOADER LOGIC ---
+        // --- B. PRELOADER ---
         window.addEventListener('load', () => {
             const preloader = document.getElementById('preloader');
-            // Mínimo tiempo de espera para ver la animación elegante
             setTimeout(() => {
                 preloader.style.opacity = '0';
                 preloader.style.visibility = 'hidden';
-            }, 2000); // 2 segundos de carga simulada
+            }, 2000); 
             renderTable(materiales);
         });
 
@@ -328,7 +351,6 @@
             } else {
                 noResults.style.display = 'none';
                 data.forEach(item => {
-                    // Creamos la fila
                     const row = `
                         <tr>
                             <td><span class="badge badge-onu">UN ${item.onu}</span></td>
@@ -337,7 +359,7 @@
                             <td>${item.riesgo}</td>
                             <td style="text-align: center;">
                                 <button class="btn-pdf" onclick="openPdf('${item.guia}', '${item.nombre}', '${item.pdf}')">
-                                    <i class="fas fa-file-pdf"></i> Ver Guía
+                                    <i class="fas fa-eye"></i> Ver PDF
                                 </button>
                             </td>
                         </tr>
@@ -347,39 +369,29 @@
             }
         }
 
-        // --- E. FUNCIONES MODAL PDF ---
+        // --- E. VISOR PDF ---
         const modal = document.getElementById('pdfModal');
         const pdfFrame = document.getElementById('pdfFrame');
         const modalTitle = document.getElementById('modalTitle');
 
         function openPdf(guiaNum, matName, pdfFile) {
-            // Configurar Modal
-            modalTitle.textContent = `Guía ${guiaNum} - ${matName}`;
+            modalTitle.innerHTML = `Guía ${guiaNum}: <span style="font-weight:400; color:#555;">${matName}</span>`;
             
-            // IMPORTANTE: Aquí se carga el PDF. 
-            // Si no tienes el archivo real, pongo un placeholder de ejemplo online
-            // En producción, usa: pdfFrame.src = 'carpetapdfs/' + pdfFile;
+            // IMPORTANTE: Si tus PDFs están en una carpeta llamada 'pdfs', usa: 
+            // pdfFrame.src = 'pdfs/' + pdfFile;
             
-            // Ejemplo para demostración (usa un PDF genérico si no existe el archivo local):
-            // Nota: Para que funcione en tu PC, asegúrate de tener el archivo .pdf en la misma carpeta
-            // o usa una URL válida.
-            
-            // Lógica para demostración (Si no tienes los archivos, te mostrará un error 404 en el iframe)
+            // Si el archivo no existe, el navegador mostrará un error dentro del cuadro.
             pdfFrame.src = pdfFile; 
-
             modal.style.display = 'flex';
         }
 
         function closePdf() {
             modal.style.display = 'none';
-            pdfFrame.src = ''; // Limpiar src para detener carga
+            pdfFrame.src = '';
         }
 
-        // Cerrar modal si clic afuera
         window.onclick = function(event) {
-            if (event.target == modal) {
-                closePdf();
-            }
+            if (event.target == modal) { closePdf(); }
         }
     </script>
 </body>
